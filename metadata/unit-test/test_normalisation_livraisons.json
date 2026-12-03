@@ -1,0 +1,109 @@
+{
+  "database_replacements": [],
+  "autoOpening": true,
+  "description": "Vérifie la normalisation des livraisons (dates, noms de crémiers, quantités, prix absent) sur cinq lignes choisies",
+  "persist_filename": "",
+  "test_type": "UNIT_TEST",
+  "variableValues": [],
+  "basePath": "${HOP_UNIT_TESTS_FOLDER}",
+  "golden_data_sets": [
+    {
+      "field_mappings": [
+        {
+          "transform_field": "date_livraison",
+          "data_set_field": "date_livraison"
+        },
+        {
+          "transform_field": "cle_rapprochement",
+          "data_set_field": "cle_rapprochement"
+        },
+        {
+          "transform_field": "quantite",
+          "data_set_field": "quantite"
+        },
+        {
+          "transform_field": "prix_impute",
+          "data_set_field": "prix_impute"
+        }
+      ],
+      "field_order": [
+        "date_livraison",
+        "cle_rapprochement",
+        "quantite",
+        "prix_impute"
+      ],
+      "data_set_name": "ds_livraisons_normalisees_attendues",
+      "transform_name": "normalisation_champs"
+    }
+  ],
+  "input_data_sets": [
+    {
+      "field_mappings": [
+        {
+          "transform_field": "date_livraison_texte",
+          "data_set_field": "date_livraison_texte"
+        },
+        {
+          "transform_field": "cremier_texte",
+          "data_set_field": "cremier_texte"
+        },
+        {
+          "transform_field": "reference_source",
+          "data_set_field": "reference_source"
+        },
+        {
+          "transform_field": "designation",
+          "data_set_field": "designation"
+        },
+        {
+          "transform_field": "quantite_texte",
+          "data_set_field": "quantite_texte"
+        },
+        {
+          "transform_field": "prix_texte_brut",
+          "data_set_field": "prix_texte_brut"
+        },
+        {
+          "transform_field": "remise_texte",
+          "data_set_field": "remise_texte"
+        },
+        {
+          "transform_field": "commentaire",
+          "data_set_field": "commentaire"
+        }
+      ],
+      "field_order": [
+        "date_livraison_texte",
+        "cremier_texte",
+        "reference_source",
+        "designation",
+        "quantite_texte",
+        "prix_texte_brut",
+        "remise_texte",
+        "commentaire"
+      ],
+      "data_set_name": "ds_livraisons_test",
+      "transform_name": "lecture_livraisons"
+    }
+  ],
+  "name": "test_normalisation_livraisons",
+  "trans_test_tweaks": [
+    {
+      "transformName": "chargement_livraison",
+      "tweak": "BYPASS_TRANSFORM"
+    },
+    {
+      "transformName": "ecriture_rejets_livraisons",
+      "tweak": "BYPASS_TRANSFORM"
+    },
+    {
+      "transformName": "ecriture_doublons_livraisons",
+      "tweak": "BYPASS_TRANSFORM"
+    },
+    {
+      "transformName": "chargement_journal_rejet",
+      "tweak": "BYPASS_TRANSFORM"
+    }
+  ],
+  "pipeline_filename": "./pipelines/ventes/03_livraisons_cremiers.hpl"
+}

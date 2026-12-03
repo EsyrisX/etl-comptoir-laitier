@@ -1,0 +1,40 @@
+{
+  "base_filename": "ds_livraisons_normalisees_attendues.csv",
+  "name": "ds_livraisons_normalisees_attendues",
+  "description": "Résultat attendu de normalisation_champs sur les cinq lignes de test",
+  "folder_name": "${HOP_DATASETS_FOLDER}",
+  "dataset_fields": [
+    {
+      "field_comment": "",
+      "field_length": 10,
+      "field_type": 3,
+      "field_precision": -1,
+      "field_name": "date_livraison",
+      "field_format": "yyyy-MM-dd"
+    },
+    {
+      "field_comment": "",
+      "field_length": 40,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "cle_rapprochement",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 15,
+      "field_type": 5,
+      "field_precision": 0,
+      "field_name": "quantite",
+      "field_format": "#"
+    },
+    {
+      "field_comment": "",
+      "field_length": 10,
+      "field_type": 5,
+      "field_precision": 0,
+      "field_name": "prix_impute",
+      "field_format": "####0;-####0"
+    }
+  ]
+}

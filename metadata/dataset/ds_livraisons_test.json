@@ -1,0 +1,72 @@
+{
+  "base_filename": "ds_livraisons_test.csv",
+  "name": "ds_livraisons_test",
+  "description": "Cinq lignes brutes de livraison couvrant les règles de normalisation : formats de date, casse et espaces, quantités « 12 pc », « --3 » et négatives, prix absent",
+  "folder_name": "${HOP_DATASETS_FOLDER}",
+  "dataset_fields": [
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "date_livraison_texte",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "cremier_texte",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "reference_source",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "designation",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "quantite_texte",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "prix_texte_brut",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "remise_texte",
+      "field_format": ""
+    },
+    {
+      "field_comment": "",
+      "field_length": 60,
+      "field_type": 2,
+      "field_precision": -1,
+      "field_name": "commentaire",
+      "field_format": ""
+    }
+  ]
+}
