@@ -1,0 +1,29 @@
+{
+  "variables": [
+    {
+      "name": "CL_POSTGRES_HOSTNAME",
+      "value": "nom_du_serveur",
+      "description": "Serveur PostgreSQL. En local, avec le conteneur de infra/ : localhost"
+    },
+    {
+      "name": "CL_POSTGRES_PORT",
+      "value": "numero_de_port",
+      "description": "Port publié par le conteneur cl-postgres, voir infra/docker-compose.yml"
+    },
+    {
+      "name": "CL_POSTGRES_DATABASE",
+      "value": "nom_de_la_base",
+      "description": "Base du projet, voir infra/docker-compose.yml"
+    },
+    {
+      "name": "CL_POSTGRES_USERNAME",
+      "value": "utilisateur",
+      "description": "Utilisateur PostgreSQL"
+    },
+    {
+      "name": "CL_POSTGRES_PASSWORD",
+      "value": "mot_de_passe",
+      "description": "Mot de passe PostgreSQL : jamais dans le projet ni dans Git"
+    }
+  ]
+}
