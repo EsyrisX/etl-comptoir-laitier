@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogue campagne="2026">
+  <produit>
+    <reference>MUN-FER</reference>
+    <libelle>Munster fermier AOP 450g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>4</affinage_semaines>
+    <prix_public>12.90</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>MUN-AFF</reference>
+    <libelle>Munster affiné au cumin 450g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>8</affinage_semaines>
+    <prix_public>14.50</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>BAR-NAT</reference>
+    <libelle>Barikass nature 300g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>2</affinage_semaines>
+    <prix_public>7.80</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>TOM-ALS</reference>
+    <libelle>Tomme d'Alsace 500g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>10</affinage_semaines>
+    <prix_public>11.20</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>BIB-500</reference>
+    <libelle>Bibeleskäs aux herbes 500g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>4.60</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>CHE-CEN</reference>
+    <libelle>Chèvre cendré fermier 200g</libelle>
+    <origine>Lorraine</origine>
+    <lait>Chèvre</lait>
+    <affinage_semaines>3</affinage_semaines>
+    <prix_public>6.40</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>CHE-FRA</reference>
+    <libelle>Bûche de chèvre frais 180g</libelle>
+    <origine>Lorraine</origine>
+    <lait>Chèvre</lait>
+    <affinage_semaines>1</affinage_semaines>
+    <prix_public>5.20</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>CMT-18M</reference>
+    <libelle>Comté AOP 18 mois 500g</libelle>
+    <origine>Franche-Comté</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>78</affinage_semaines>
+    <prix_public>18.60</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>ROQ-AOP</reference>
+    <libelle>Roquefort AOP 250g</libelle>
+    <origine>Aveyron</origine>
+    <lait>Brebis</lait>
+    <affinage_semaines>14</affinage_semaines>
+    <prix_public>9.70</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>BRI-MEA</reference>
+    <libelle>Brie de Meaux AOP 500g</libelle>
+    <origine>Île-de-France</origine>
+    <lait>Vache</lait>
+    <affinage_semaines>7</affinage_semaines>
+    <prix_public>13.40</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>BEU-BAR</reference>
+    <libelle>Beurre de baratte demi-sel 250g</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>4.90</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>CRE-EPA</reference>
+    <libelle>Crème épaisse fermière 40cl</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>3.80</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>YAO-x8</reference>
+    <libelle>Yaourts fermiers nature x8</libelle>
+    <origine>Alsace</origine>
+    <lait>Vache</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>4.20</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>COF-DEC</reference>
+    <libelle>Coffret Découverte 6 fromages</libelle>
+    <origine>Coffret</origine>
+    <lait>Assortiment</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>42.00</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>COF-PRE</reference>
+    <libelle>Coffret Prestige affinés</libelle>
+    <origine>Coffret</origine>
+    <lait>Assortiment</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>68.00</prix_public>
+    <tva>5.5</tva>
+  </produit>
+  <produit>
+    <reference>COF-APE</reference>
+    <libelle>Coffret Apéritif &amp; Crémant</libelle>
+    <origine>Coffret</origine>
+    <lait>Assortiment</lait>
+    <affinage_semaines></affinage_semaines>
+    <prix_public>35.00</prix_public>
+    <tva>5.5</tva>
+  </produit>
+</catalogue>

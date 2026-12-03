@@ -1,0 +1,84 @@
+ANALYSE DU BESOIN : LE COMPTOIR LAITIER
+
+1. Ce qui est demandé
+
+- charger dans PostgreSQL les ventes du Comptoir Laitier, à partir de 4
+  sources (commandes web, livraisons aux crémiers, catalogue, crémiers)
+- nettoyer avec des règles écrites
+- garder la trace de ce qu'on écarte (combien, pourquoi)
+- pouvoir relancer sans créer de doublons
+- tout lancer en une seule commande, qui s'arrête proprement si quelque
+  chose manque
+- permettre de répondre à la direction : ce qui a été vendu, à qui, sur
+  quelles références ; quel crémier décroche ; le CA par mois et par canal
+
+Pas demandé : tableau de bord, modifier les fichiers reçus, traiter
+d'autres périodes.
+
+2. Ce qu'il y a dans les fichiers
+
+- commandes_web.json : 1 210 commandes, 3 002 lignes, d'octobre 2025 à
+  janvier 2026
+- livraisons_cremiers.csv : 444 lignes
+- catalogue_produits.xml : 16 produits
+- cremiers.csv : 12 crémiers
+
+Format : le JSON est imbriqué (les lignes sont dans la commande). Les
+livraisons sont en windows-1252, séparées par des points-virgules.
+
+Problèmes trouvés :
+
+- commandes : 40 en double exact (1 170 numéros distincts), donc 101 lignes
+  en double (3 002 lignes lues, 2 901 distinctes)
+- livraisons : 4 formats de date, quantités « 12 pc » ou « --3 », 46
+  quantités négatives, prix avec virgule ou avec point
+- livraisons : 22 prix absents
+- livraisons : le nom du crémier est écrit de plusieurs façons (casse,
+  espaces, accents)
+- livraisons : 75 lignes en double sur la clé (crémier, date, référence,
+  quantité), dont 1 avec deux remises différentes
+- catalogue : affinage vide pour 7 produits (frais, coffrets)
+- crémiers : département « 08 » à garder en texte
+
+Sinon c'est propre : tous les crémiers et tous les produits des livraisons
+se retrouvent dans les référentiels, aucune ligne rejetée.
+
+3. Difficultés
+
+- doublons : Unique rows les fait disparaître sans qu'on les voie, donc il
+  faut les écrire dans un fichier
+- prix absents : à recalculer, mais les 22 sont sur des lignes en double
+  dont l'autre exemplaire a son prix, donc il faut choisir quelle ligne
+  garder
+- quantités négatives : ce sont des retours, pas des erreurs
+- rapprocher le crémier : il faut une clé commune (minuscules, sans
+  accents, sans espaces)
+- JSON imbriqué : une commande et ses lignes se chargent en deux temps
+- ordre de chargement : les clés étrangères imposent produits et crémiers,
+  puis commandes, puis livraisons
+
+4. Hypothèses
+
+- les doublons exacts sont une erreur d'export, on en garde 1
+- quantité négative = retour, on la garde ; « --3 » est lue comme -3
+- prix absent = prix public x (1 - remise), marqué prix_impute = 1
+- à clé égale, on garde la ligne avec un prix saisi, puis la remise la plus
+  faible
+- CA web = commandes livrées seulement (1 057 livrées, 73 annulées, 40
+  retournées)
+- crémier qui décroche = CA du mois à 0 ou très en dessous de la moyenne des
+  mois précédents
+
+Résultat attendu : 16 produits, 12 crémiers, 1 170 commandes, 2 901 lignes
+de commande, 369 livraisons. CA web livré 91 177,30 €, livraisons aux
+crémiers 69 427,62 €.
+
+5. Questions que j'aurais posées
+
+- « --3 » est-il un retour ou une faute de frappe ?
+- les doublons sont-ils des erreurs d'export ou de vraies lignes ?
+- le prix public moins la remise est-il le bon prix quand il manque ?
+- une commande retournée se déduit-elle du CA web ?
+- Ferme Bertrand : 25 livraisons, la dernière le 27 novembre 2025. Arrêt de
+  la collaboration ou livraisons manquantes ?
+- quelle remise retenir quand deux lignes identiques en ont deux différentes ?
