@@ -1,0 +1,18 @@
+# Données : elles ne sont pas du code
+# - landing : les quatre sources fournies, petites, versionnées pour que
+#   la chaîne soit rejouable depuis un clone
+# - staging : intermédiaires, régénérés à chaque exécution
+# - rejets et entrepot : produits par la chaîne
+data/*
+!data/landing/
+
+# Journaux d'exécution
+logs/
+
+# Fichiers temporaires
+*.bak
+*.tmp
+
+# Fichier d'environnement : il contient le mot de passe.
+# Normalement rangé hors du projet ; cette ligne protège d'une erreur de rangement.
+env-*.json

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cl-postgres
+    environment:
+      POSTGRES_DB: comptoir_laitier
+      POSTGRES_USER: hop
+      POSTGRES_PASSWORD: hop
+    ports:
+      # 5434 côté machine : 5432 est souvent pris par une installation
+      # native, 5433 par le conteneur du module (sge-postgres)
+      - "5434:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - cl-data:/var/lib/postgresql/data
+
+volumes:
+  cl-data:
