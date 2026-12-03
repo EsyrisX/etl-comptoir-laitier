@@ -1,0 +1,30 @@
+{
+  "virtualPath": "",
+  "logLevel": "ERROR",
+  "pipelinesToLog": [
+    {
+      "pipelineToLogFilename": "${PROJECT_HOME}/pipelines/referentiels/01a_referentiel_produits.hpl"
+    },
+    {
+      "pipelineToLogFilename": "${PROJECT_HOME}/pipelines/referentiels/01b_referentiel_cremiers.hpl"
+    },
+    {
+      "pipelineToLogFilename": "${PROJECT_HOME}/pipelines/ventes/02a_commandes_web_entetes.hpl"
+    },
+    {
+      "pipelineToLogFilename": "${PROJECT_HOME}/pipelines/ventes/02b_commandes_web_lignes.hpl"
+    },
+    {
+      "pipelineToLogFilename": "${PROJECT_HOME}/pipelines/ventes/03_livraisons_cremiers.hpl"
+    }
+  ],
+  "failParentOnLoggingFailure": false,
+  "loggingParentsOnly": false,
+  "name": "journal_pipelines",
+  "intervalInSeconds": "30",
+  "executingPeriodically": false,
+  "pipelineFilename": "${PROJECT_HOME}/pipelines/supervision/04_journal_execution.hpl",
+  "executingAtEnd": true,
+  "enabled": true,
+  "executingAtStart": false
+}
