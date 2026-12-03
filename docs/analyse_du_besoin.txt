@@ -11,9 +11,30 @@ ANALYSE DU BESOIN : LE COMPTOIR LAITIER
   chose manque
 - permettre de répondre à la direction : ce qui a été vendu, à qui, sur
   quelles références ; quel crémier décroche ; le CA par mois et par canal
+- repérer les erreurs de facturation (3e phrase de la direction), sans
+  attendre trois mois
 
-Pas demandé : tableau de bord, modifier les fichiers reçus, traiter
-d'autres périodes.
+Comment on le vérifie :
+
+- les 3 questions de la direction ont une réponse en SQL (vues
+  v_ca_mensuel et v_activite_cremier)
+- relancer la chaîne ne change aucun compte ni aucun total
+- tout ce qui est écarté est compté : lignes lues = lignes chargées +
+  doublons + rejets
+- les prix chargés sont comparés au catalogue
+
+Pas demandé, et pourquoi :
+
+- tableau de bord : la direction veut des chiffres et une alerte, deux vues
+  SQL suffisent
+- modifier les fichiers reçus : ce sont les sources, on les lit sans les
+  toucher
+- traiter d'autres périodes : les fichiers couvrent octobre 2025 à janvier
+  2026, donc pas de paramètre de mois
+- envoyer une alerte quand un crémier décroche : aucun canal d'envoi n'est
+  défini, on fournit la vue qui le détecte
+- corriger les erreurs à la source : on n'a pas la main sur les outils des
+  services, on les signale
 
 2. Ce qu'il y a dans les fichiers
 
@@ -39,6 +60,10 @@ Problèmes trouvés :
   quantité), dont 1 avec deux remises différentes
 - catalogue : affinage vide pour 7 produits (frais, coffrets)
 - crémiers : département « 08 » à garder en texte
+- prix : comparés au catalogue (prix public x (1 - remise)), 0 écart sur
+  les 369 livraisons chargées et sur les 2 901 lignes de commande web. Les
+  seules incohérences de prix sont les 22 prix absents et la clé avec deux
+  remises
 
 Sinon c'est propre : tous les crémiers et tous les produits des livraisons
 se retrouvent dans les référentiels, aucune ligne rejetée.
@@ -66,6 +91,8 @@ se retrouvent dans les référentiels, aucune ligne rejetée.
   faible
 - CA web = commandes livrées seulement (1 057 livrées, 73 annulées, 40
   retournées)
+- erreur de facturation = prix différent du catalogue, quantité ou ligne en
+  double
 - crémier qui décroche = CA du mois à 0 ou très en dessous de la moyenne des
   mois précédents
 
@@ -82,3 +109,5 @@ crémiers 69 427,62 €.
 - Ferme Bertrand : 25 livraisons, la dernière le 27 novembre 2025. Arrêt de
   la collaboration ou livraisons manquantes ?
 - quelle remise retenir quand deux lignes identiques en ont deux différentes ?
+- les erreurs de facturation visées sont-elles des prix, des quantités ou des
+  doublons ?
